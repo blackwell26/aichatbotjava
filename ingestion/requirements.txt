@@ -1,0 +1,5 @@
+pypdf==4.2.0
+click==8.1.7
+ollama==0.2.1
+qdrant-client==1.9.1
+tiktoken==0.7.0

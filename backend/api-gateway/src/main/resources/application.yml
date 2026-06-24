@@ -1,0 +1,43 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: chatbot-api
+  servlet:
+    multipart:
+      max-request-size: ${MAX_BODY_BYTES:32KB}
+      max-file-size: ${MAX_BODY_BYTES:32KB}
+
+app:
+  ollama:
+    host: ${OLLAMA_HOST:192.168.1.88}
+    port: ${OLLAMA_PORT:11434}
+    model: ${OLLAMA_MODEL:llama3.2}
+    timeout-seconds: ${OLLAMA_TIMEOUT:30}
+    max-history-turns: ${OLLAMA_MAX_TURNS:10}
+  vector-db:
+    url: ${VECTOR_DB_URL:http://qdrant:6333}
+    collection: ${VECTOR_DB_COLLECTION:knowledge_base}
+  rag:
+    top-k: ${RAG_TOP_K:5}
+    similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.5}
+  session:
+    max-turns: ${SESSION_MAX_TURNS:20}
+    idle-timeout-minutes: ${SESSION_IDLE_TIMEOUT:30}
+  security:
+    cors-origin: ${CORS_ORIGIN:http://localhost:4200}
+    rate-limit-per-minute: ${RATE_LIMIT_RPM:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    export:
+      prometheus:
+        enabled: true
